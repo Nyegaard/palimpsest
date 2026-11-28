@@ -1,5 +1,7 @@
 # Palimpsest
 
+**Live: https://palimpsest.christian-nyegaard.workers.dev**
+
 **Write with a record of how you wrote it.**
 
 AI-text detectors are unreliable, and when one is wrong the person accused has nothing to point to: a finished essay looks the same whether it took three days or three seconds. The *process* does not.
