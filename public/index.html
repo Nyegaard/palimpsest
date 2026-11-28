@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palimpsest — write with a record of how you wrote it</title>
+<meta name="description" content="A private writing space that keeps a replayable record of how your text came to be — every draft, deletion and second thought. Free, open source, no account, nothing leaves your device.">
+<meta property="og:title" content="Palimpsest — show your work">
+<meta property="og:description" content="Write here and keep a replayable record of how the text came to be. If anyone ever doubts you wrote it, you can show them.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f4efe4'/%3E%3Cpath d='M8 11h16M8 16h16M8 21h10' stroke='%232a2520' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M7 16h13' stroke='%238c2f24' stroke-width='1.6' opacity='.75'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="viewer.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="mark" href="#write">Palimpsest</a>
+  <nav role="tablist" aria-label="Views">
+    <a href="#write" data-view="write">Write</a>
+    <a href="#record" data-view="record">Record</a>
+    <a href="#documents" data-view="documents">Documents</a>
+    <a href="#verify" data-view="verify">Verify a record</a>
+    <a href="#about" data-view="about">About</a>
+  </nav>
+</header>
+
+<main>
+  <section id="view-write" class="view">
+    <div class="intro" id="intro" hidden>
+      <h1>Write here. <em>Keep the proof that you did.</em></h1>
+      <p>Palimpsest is a plain writing space that quietly keeps a record of <em>how</em> your text came to be: each sentence as it was typed, every deletion and second thought, and anything that was pasted in. If someone later doubts that you wrote it, you can hand them a file that replays the whole thing.</p>
+      <p class="fine">The record stays in this browser, on this device. There is no account and no server; this page cannot send your writing anywhere. <a href="#about">How it works and what it can prove</a>.</p>
+      <button id="intro-ok" type="button">Start writing</button>
+    </div>
+    <input id="title" class="title" type="text" placeholder="Title (optional)" aria-label="Title" autocomplete="off">
+    <textarea id="editor" spellcheck="true" placeholder="Start writing…" aria-label="Your text"></textarea>
+    <div class="status" id="status">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="status-text">Recording</span>
+      <span class="spacer"></span>
+      <span class="check">Checkpoint <code id="checkpoint">—</code> <button id="copy-checkpoint" type="button" title="Copy a checkpoint code you can send to someone now, to prove later that this record already existed">Copy</button></span>
+    </div>
+  </section>
+
+  <section id="view-record" class="view" hidden>
+    <div class="actions">
+      <button id="export-html" type="button" class="primary">Download proof file (.html)</button>
+      <button id="export-json" type="button">Record only (.json)</button>
+      <button id="export-txt" type="button">Just the text (.txt)</button>
+    </div>
+    <p class="fine actions-note">The proof file is a single web page containing your text, its full history and a viewer. It opens in any browser, offline, and cannot contact the internet. Anyone you give it to can replay how the text was written.</p>
+    <div id="record-viewer"></div>
+  </section>
+
+  <section id="view-documents" class="view" hidden>
+    <div class="actions">
+      <button id="new-doc" type="button" class="primary">New document</button>
+      <label class="filebtn">Import a record to keep writing<input id="import-file" type="file" accept=".json,.html,application/json,text/html" hidden></label>
+    </div>
+    <ul id="doc-list" class="doc-list"></ul>
+    <p class="fine">Documents live in this browser's storage on this device. Clearing site data deletes them — download a proof file or record for anything you want to keep.</p>
+  </section>
+
+  <section id="view-verify" class="view" hidden>
+    <div class="drop" id="drop">
+      <h1>Verify a writing record</h1>
+      <p>Someone gave you a Palimpsest proof file (.html) or record (.json)? Open it here to replay it with this site's own viewer, rather than the one inside the file.</p>
+      <label class="filebtn primary">Choose a file<input id="verify-file" type="file" accept=".json,.html,application/json,text/html" hidden></label>
+      <p class="fine">or drop it anywhere on this page. The file is read in your browser and is not uploaded.</p>
+    </div>
+    <div id="verify-viewer"></div>
+  </section>
+
+  <section id="view-about" class="view prose" hidden>
+    <h1>Show your work</h1>
+    <p>Software that claims to detect AI-written text is unreliable, and when it is wrong, the person accused has nothing to point to. A finished essay looks the same whether it took three days or three seconds. The <em>process</em> does not.</p>
+    <p>Palimpsest keeps the process. A palimpsest is a manuscript that was scraped clean and written over, where the earlier writing still shows through. This is that, for anything you write here.</p>
+
+    <h2>What is recorded</h2>
+    <ul>
+      <li>Every change to the text — what was added, what was removed, where, and when (to the millisecond).</li>
+      <li>How each piece arrived: typed, pasted, dragged in, restored by undo, corrected by spell-check, or inserted in one go by something else.</li>
+      <li>When each writing session started, and when the window was in the background.</li>
+    </ul>
+    <p>Nothing else: no keys pressed outside the text box, no clipboard contents you did not paste, no screen, no camera, no identity.</p>
+
+    <h2>Where it goes</h2>
+    <p>Nowhere. Everything is stored in your browser on your device. This site has no server-side code, no accounts, no analytics and no cookies, and it is served with a security policy that forbids the page from connecting to any other site — so it <em>cannot</em> send your writing anywhere, even by accident. You share a record only by downloading a file and choosing to give it to someone. The code is open source, so you can read exactly what it does or run your own copy.</p>
+    <p>Keystroke timing is personal data. Think about who you give a record to, just as you would with a draft.</p>
+
+    <h2>What a record shows — and what it does not</h2>
+    <p>A record shows what happened in this editor: hours of uneven typing, pauses, false starts, sentences rewritten, paragraphs moved. That is very hard to fake and easy to recognise. It also shows, plainly, any text that arrived whole.</p>
+    <p>It does not show what was in your head or on another screen. Someone could retype text they did not compose — though that tends to look like what it is: fluent, start-to-finish typing with almost no revision. And someone with their own software could fabricate a record; the built-in checks catch only crude attempts. So a record is <strong>evidence about process, not a verdict</strong>, and it works best alongside an ordinary conversation about the work.</p>
+
+    <h2>Checkpoints</h2>
+    <p>Under the editor there is a short checkpoint code that changes with every keystroke. It is a fingerprint of the whole history so far. If you send it to someone while you are working — a message to a teacher, an email to yourself — you can prove later that the record already existed at that moment, because a record rewritten afterwards will no longer contain that code. It reveals nothing about what you wrote.</p>
+
+    <h2>If you are a teacher or editor</h2>
+    <ul>
+      <li>Offer it; do not demand it. A record should be something a writer can choose to show, not surveillance they must submit to.</li>
+      <li>People write differently. Dictation, assistive technology and writing by hand first all produce records full of large insertions. That is not misconduct.</li>
+      <li>Pasting is normal: quotations, references, notes from elsewhere. Ask about it instead of assuming.</li>
+      <li>Use "Verify a record" on this site to open a file with a viewer you trust.</li>
+    </ul>
+
+    <h2>Free and open</h2>
+    <p>Palimpsest is free, MIT-licensed, and <a href="https://github.com/Nyegaard/palimpsest">its source is on GitHub</a>. There is nothing to buy and nothing to sign up for.</p>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
