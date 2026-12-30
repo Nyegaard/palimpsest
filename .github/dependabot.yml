@@ -1,0 +1,10 @@
+# Once a month, one pull request with whatever is new among the GitHub Actions used here
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
